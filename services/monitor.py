@@ -31,7 +31,7 @@ async def start_monitoring(bot: Bot):
 
                     text = format_project_notification(project, stats)
                     url = fh_api.get_project_link(p_id, attrs.get("name", ""))
-                    kb = project_keyboard(url)
+                    kb = project_keyboard(url, p_id)
 
                     try:
                         await bot.send_message(

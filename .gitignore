@@ -13,3 +13,6 @@ api_key.json
 bot_state*.json
 __pycache__/
 *.pyc
+
+phone_app/assets/*.wav
+last_channel_mid.txt
