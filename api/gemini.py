@@ -144,12 +144,12 @@ def _parse_proposal(
 def format_proposal_for_telegram(
     proposal: AIProposal, safe_type: Optional[str] = None
 ) -> str:
-    stars = "⭐" * proposal.relevance + "☆" * (5 - proposal.relevance)
+    stars = "⭐" * proposal.complexity + "☆" * (5 - proposal.complexity)
     safe_label = safe_type or "по умолчанию"
     parts = [
         f"<b>Ваш отклик готов:</b>\n\n<code>{html.escape(proposal.bid_text)}</code>\n\n<i>(Нажмите на текст, чтобы скопировать)</i>",
         (
-            f"📊 <b>Оценка:</b> Сложность {proposal.complexity}/5 · Релевантность {stars}\n"
+            f"📊 <b>Сложность:</b> {stars} ({proposal.complexity}/5)\n"
             f"💰 <b>Ставка:</b> {proposal.recommended_budget} {html.escape(proposal.currency)} · "
             f"⏱ <b>Срок:</b> {proposal.recommended_days} дн. · 🛡 <b>Сейф:</b> {html.escape(safe_label)}"
         ),
